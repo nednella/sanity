@@ -1,7 +1,6 @@
 import type { RateLimitOptions } from "@fastify/rate-limit";
 import type {
   ContextConfigDefault,
-  FastifyBaseLogger,
   FastifySchema,
   RawReplyDefaultExpression,
   RawRequestDefaultExpression,
@@ -25,8 +24,7 @@ type ZodRouteOptions<Schema extends FastifySchema> = RouteOptions<
   RouteGenericInterface,
   ContextConfigDefault,
   Schema,
-  ZodTypeProvider,
-  FastifyBaseLogger
+  ZodTypeProvider
 >;
 
 type ZodHandler<Schema extends FastifySchema> = ZodRouteOptions<Schema>["handler"];
