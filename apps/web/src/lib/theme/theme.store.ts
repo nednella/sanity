@@ -15,7 +15,9 @@ export const useThemeStore = create<ThemeState & ThemeActions>()(
   persist(
     (set) => ({
       theme: "system",
-      setTheme: (t) => set({ theme: t })
+      setTheme: (t) => {
+        set({ theme: t });
+      }
     }),
     { name: "ui-theme" }
   )
