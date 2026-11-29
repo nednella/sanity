@@ -56,7 +56,7 @@ export const authModule = defineModule([
     handler: (req, reply) => {
       const state = generateOAuthState();
       const url = discordAuthorizeUrl(state);
-      return redirectToOAuthProvider(reply, state, url, req.query.redirect);
+      redirectToOAuthProvider(reply, state, url, req.query.redirect);
     }
   }),
 
@@ -76,7 +76,7 @@ export const authModule = defineModule([
     errorHandler: redirectOAuthLoginError,
     handler: async (req, reply) => {
       const secret = await loginWithDiscord(req.query.code, req.headers["user-agent"]);
-      return redirectOAuthProviderSuccess(reply, secret, req.cookies[OAUTH_REDIRECT_COOKIE_NAME]);
+      redirectOAuthProviderSuccess(reply, secret, req.cookies[OAUTH_REDIRECT_COOKIE_NAME]);
     }
   }),
 
@@ -134,7 +134,7 @@ export const authModule = defineModule([
     },
     handler: async (req, reply) => {
       await logout(req.cookies[SESSION_COOKIE_NAME]);
-      return sendLoggedOut(reply);
+      sendLoggedOut(reply);
     }
   }),
 

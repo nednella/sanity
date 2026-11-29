@@ -9,10 +9,10 @@ type SubmissionsToolbarProps = {
 
 export function SubmissionsToolbar({ onChange, search }: Readonly<SubmissionsToolbarProps>) {
   function switchTo(type: SubmissionType) {
-    return onChange({ limit: search.limit, offset: 0, type });
+    onChange({ limit: search.limit, offset: 0, type });
   }
   function filterBy(selection: ContentSelection) {
-    return onChange({ ...search, ...selection, offset: 0 });
+    onChange({ ...search, ...selection, offset: 0 });
   }
 
   return (
