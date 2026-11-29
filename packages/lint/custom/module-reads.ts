@@ -61,7 +61,7 @@ function addReadsOf(variable: Variable, moduleScope: Scope | undefined, reads: M
   if (!declaration) return;
 
   for (const reference of variable.references) {
-    const isValueReference = "isValueReference" in reference && reference.isValueReference;
+    const isValueReference = "isValueReference" in reference && reference.isValueReference === true;
     if (!isValueReference || isInTypeQuery(reference.identifier)) continue;
 
     const reader = topLevelStatement(reference.identifier);

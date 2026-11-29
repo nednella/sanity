@@ -276,7 +276,7 @@ export default defineConfig({
       "typescript/prefer-readonly-parameter-types": "off",
       "typescript/promise-function-async": "off",
       "typescript/require-await": "off",
-      "typescript/strict-boolean-expressions": "off",
+      "typescript/strict-boolean-expressions": ["error", { allowNullableBoolean: true, allowNullableString: true }],
       "typescript/strict-void-return": "off",
       "unicorn/max-nested-calls": [
         "error",
