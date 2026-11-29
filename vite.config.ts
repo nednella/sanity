@@ -249,7 +249,18 @@ export default defineConfig({
       "typescript/no-misused-promises": "off",
       "typescript/no-non-null-assertion": "off",
       "typescript/no-unsafe-type-assertion": "off",
-      "typescript/only-throw-error": "off",
+      "typescript/only-throw-error": [
+        "error",
+        {
+          allow: [
+            {
+              from: "package",
+              name: ["NotFoundError", "Redirect"],
+              package: "@tanstack/router-core"
+            }
+          ]
+        }
+      ],
       "typescript/prefer-function-type": "off",
       "typescript/prefer-nullish-coalescing": "off",
       "typescript/prefer-readonly-parameter-types": "off",
