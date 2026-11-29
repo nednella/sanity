@@ -59,10 +59,10 @@ export function fromPaginationState({ pageIndex, pageSize }: PaginationState): P
   };
 }
 
-export function fromSortingState<TSort extends string>(sorting: SortingState[number]) {
+export function fromSortingState(sorting: SortingState[number]) {
   return {
     offset: 0,
     order: sorting.desc ? ("desc" as const) : ("asc" as const),
-    sort: sorting.id as TSort
+    sort: sorting.id
   };
 }

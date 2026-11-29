@@ -250,7 +250,6 @@ export default defineConfig({
       "typescript/no-misused-promises": "off",
       "typescript/no-non-null-assertion": "off",
       "typescript/no-unnecessary-type-arguments": "off",
-      "typescript/no-unnecessary-type-parameters": "off",
       "typescript/no-unsafe-assignment": "off",
       "typescript/no-unsafe-call": "off",
       "typescript/no-unsafe-member-access": "off",
