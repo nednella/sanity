@@ -10,7 +10,7 @@ const SUBCOMMANDS = {
   remove: removeReviewer
 };
 
-export function handleReviewer(interaction: ChatInputCommandInteraction) {
+export async function handleReviewer(interaction: ChatInputCommandInteraction) {
   return runSubcommand(interaction, SUBCOMMANDS);
 }
 

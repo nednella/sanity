@@ -15,7 +15,7 @@ export function AuthProvider({ children }: Readonly<AuthProviderProps>) {
   const { data: member, isPending } = useQuery(authenticatedMemberOptions());
 
   const logout = api.useMutation("post", "/v1/auth/logout", {
-    onSuccess: () => queryClient.resetQueries({ queryKey: authenticatedMemberOptions().queryKey }),
+    onSuccess: async () => queryClient.resetQueries({ queryKey: authenticatedMemberOptions().queryKey }),
     onError: () => toast.error("Something went wrong", { description: "Please try again later" })
   });
 

@@ -20,7 +20,7 @@ import { revokePluginKeys } from "./revoke-plugin-keys";
  * transaction rolls back. The caller has already found the member during
  * authentication, so this is unlikely to ever happen!
  */
-export function replacePluginKey(memberId: bigint, keyHash: string) {
+export async function replacePluginKey(memberId: bigint, keyHash: string) {
   return db.transaction(async (tx) => {
     const [member] = await tx
       .select({ pluginAccessRevokedAt: members.pluginAccessRevokedAt })

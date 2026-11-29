@@ -30,11 +30,11 @@ const SUBCOMMANDS = {
 
 const DROPS_SHOWN = 16;
 
-export function handleProfile(interaction: ChatInputCommandInteraction) {
+export async function handleProfile(interaction: ChatInputCommandInteraction) {
   return runSubcommand(interaction, SUBCOMMANDS);
 }
 
-function replyChanged(interaction: ChatInputCommandInteraction, title: string, description: string) {
+async function replyChanged(interaction: ChatInputCommandInteraction, title: string, description: string) {
   return reply(interaction, buildEmbed({ style: "success", title, description }));
 }
 

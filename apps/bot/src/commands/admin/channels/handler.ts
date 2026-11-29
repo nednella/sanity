@@ -30,7 +30,7 @@ const GROUPS: Record<ChannelType, string> = {
   category: "Categories"
 };
 
-export function handleChannels(interaction: ChatInputCommandInteraction) {
+export async function handleChannels(interaction: ChatInputCommandInteraction) {
   return runSubcommand(interaction, SUBCOMMANDS);
 }
 

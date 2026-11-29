@@ -55,7 +55,7 @@ const RENDER_OPTIONS = {
 
 // The avatar comes from Discord at render time, because the one saved with the
 // member can be out of date.
-export function renderProfileCard(profile: MemberProfile, avatarUrl: string) {
+export async function renderProfileCard(profile: MemberProfile, avatarUrl: string) {
   return render(
     `<div style="display:flex;flex-direction:column;gap:24px;width:100%;height:100%;padding:40px 44px;font-family:Inter;color:${COLOURS.text};background:${COLOURS.background}">
       ${header(profile, avatarUrl)}
@@ -66,7 +66,7 @@ export function renderProfileCard(profile: MemberProfile, avatarUrl: string) {
   );
 }
 
-export function renderDiaryCard(profile: MemberProfile, entries: MemberDiary[], avatarUrl: string) {
+export async function renderDiaryCard(profile: MemberProfile, entries: MemberDiary[], avatarUrl: string) {
   return render(
     `<div style="display:flex;flex-direction:column;width:100%;height:100%;padding:40px 44px;font-family:Inter;font-size:20px;color:${COLOURS.text};background:${COLOURS.background}">
       ${diaryHeader(profile, avatarUrl)}

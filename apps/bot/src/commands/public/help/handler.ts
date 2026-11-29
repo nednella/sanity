@@ -27,7 +27,7 @@ const links = new ActionRowBuilder<ButtonBuilder>().addComponents(
   linkButton("WOM", SANITY_WOM_URL)
 );
 
-export function handleAdminHelp(interaction: ChatInputCommandInteraction) {
+export async function handleAdminHelp(interaction: ChatInputCommandInteraction) {
   return reply(
     interaction,
     buildEmbed({
@@ -38,7 +38,7 @@ export function handleAdminHelp(interaction: ChatInputCommandInteraction) {
   );
 }
 
-export function handleHelp(interaction: ChatInputCommandInteraction) {
+export async function handleHelp(interaction: ChatInputCommandInteraction) {
   return reply(
     interaction,
     buildEmbed({

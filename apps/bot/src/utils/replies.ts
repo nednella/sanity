@@ -11,7 +11,7 @@ type ReplyOptions = { components?: ActionRowBuilder<MessageActionRowComponentBui
 
 // Every command is deferred before it runs, so a reply is always an edit of
 // that deferral.
-export function reply(
+export async function reply(
   interaction: ChatInputCommandInteraction,
   embed: EmbedBuilder,
   { components }: ReplyOptions = {}
@@ -19,14 +19,14 @@ export function reply(
   return interaction.editReply({ embeds: [embed], components });
 }
 
-export function replyError(
+export async function replyError(
   interaction: ChatInputCommandInteraction,
   { title, description }: { description: string; title: string }
 ) {
   return reply(interaction, buildEmbed({ description, style: "error", title }));
 }
 
-export function replyNotImplemented(interaction: ChatInputCommandInteraction) {
+export async function replyNotImplemented(interaction: ChatInputCommandInteraction) {
   return reply(
     interaction,
     buildEmbed({

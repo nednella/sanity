@@ -32,7 +32,7 @@ function buildTestApp() {
   return app;
 }
 
-function returnFromDiscord(query: string, redirect?: string) {
+async function returnFromDiscord(query: string, redirect?: string) {
   const cookies: Record<string, string> = { [OAUTH_STATE_COOKIE_NAME]: STATE };
   if (redirect !== undefined) cookies[OAUTH_REDIRECT_COOKIE_NAME] = redirect;
 

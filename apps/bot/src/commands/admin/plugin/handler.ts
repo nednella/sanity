@@ -6,13 +6,13 @@ import { runSubcommand } from "@/utils/commands";
 import { reply, replyError } from "@/utils/replies";
 
 const SUBCOMMANDS = {
-  revoke: (interaction: ChatInputCommandInteraction) =>
+  revoke: async (interaction: ChatInputCommandInteraction) =>
     changeAccess(interaction, true, "Revoke access from the plugin"),
-  reinstate: (interaction: ChatInputCommandInteraction) =>
+  reinstate: async (interaction: ChatInputCommandInteraction) =>
     changeAccess(interaction, false, "Reinstate access to the plugin")
 };
 
-export function handlePlugin(interaction: ChatInputCommandInteraction) {
+export async function handlePlugin(interaction: ChatInputCommandInteraction) {
   return runSubcommand(interaction, SUBCOMMANDS);
 }
 

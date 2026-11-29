@@ -44,7 +44,7 @@ export async function handleBirthdays(interaction: ChatInputCommandInteraction) 
   return reply(interaction, buildEmbed({ title, description }));
 }
 
-export function suggestDays(interaction: AutocompleteInteraction) {
+export async function suggestDays(interaction: AutocompleteInteraction) {
   const typed = Number(interaction.options.getFocused());
   const isValid = Number.isSafeInteger(typed) && typed >= 1 && typed <= MAX_DAYS;
   const days = isValid ? [typed] : SUGGESTED_DAYS;

@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { cn } from "cn";
 import { LogOut, UserRound } from "lucide-react";
-import type { ReactNode } from "react";
+import type { ReactElement } from "react";
 
 import { useAuth } from "@/lib/auth/use-auth";
 import { Avatar, AvatarFallback, AvatarImage } from "@/lib/ui/avatar";
@@ -18,7 +18,7 @@ import {
 
 type AccountMenuProps = {
   // Shown instead of the menu when no member is logged in.
-  children: ReactNode;
+  children: ReactElement;
   triggerClassName?: string;
 };
 

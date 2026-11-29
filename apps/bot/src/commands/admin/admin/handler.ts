@@ -10,7 +10,7 @@ const SUBCOMMANDS = {
   remove: removeAdmin
 };
 
-export function handleAdmin(interaction: ChatInputCommandInteraction) {
+export async function handleAdmin(interaction: ChatInputCommandInteraction) {
   return runSubcommand(interaction, SUBCOMMANDS);
 }
 

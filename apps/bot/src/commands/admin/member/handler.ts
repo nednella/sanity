@@ -36,7 +36,7 @@ const ACCOUNT_UPDATES = {
   unchanged: (name, account) => ({ style: "warning", description: `${name} already uses ${account}.` })
 } satisfies Record<string, AccountUpdate>;
 
-export function handleMember(interaction: ChatInputCommandInteraction) {
+export async function handleMember(interaction: ChatInputCommandInteraction) {
   return runSubcommand(interaction, SUBCOMMANDS);
 }
 
