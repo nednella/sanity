@@ -260,7 +260,6 @@ export default defineConfig({
       "typescript/promise-function-async": "off",
       "typescript/require-await": "off",
       "typescript/restrict-template-expressions": "off",
-      "typescript/return-await": "off",
       "typescript/strict-boolean-expressions": "off",
       "typescript/strict-void-return": "off",
       "unicorn/max-nested-calls": [
