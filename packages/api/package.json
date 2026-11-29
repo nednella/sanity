@@ -8,8 +8,7 @@
     "./v1": "./src/v1.d.ts"
   },
   "scripts": {
-    "openapi": "openapi-typescript ../../apps/server/openapi.json -o src/v1.d.ts",
-    "typecheck": "tsc --noEmit"
+    "openapi": "openapi-typescript ../../apps/server/openapi.json -o src/v1.d.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

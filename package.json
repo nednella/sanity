@@ -21,7 +21,7 @@
   "scripts": {
     "dev": "bun run --filter '*' dev",
     "build": "bun run --filter '*' build",
-    "typecheck": "bun run --filter '*' typecheck",
+    "typecheck": "vp check --no-fmt --no-lint",
     "test": "bun run --filter '*' test",
     "lint": "vp lint",
     "lint:fix": "vp lint --fix",

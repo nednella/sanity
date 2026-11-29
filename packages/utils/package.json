@@ -6,9 +6,6 @@
   "exports": {
     ".": "./src/index.ts"
   },
-  "scripts": {
-    "typecheck": "tsc --noEmit"
-  },
   "dependencies": {
     "@sanity/urls": "workspace:*",
     "@wise-old-man/utils": "^4.0.28"
