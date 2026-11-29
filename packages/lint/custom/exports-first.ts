@@ -1,4 +1,4 @@
-import { type ESTree, defineRule } from "@oxlint/plugins";
+import { type ESTree, defineRule } from "vite-plus/lint/plugins";
 
 import { type ModuleReads, type TopLevelStatement, declaredNames, moduleReads } from "./module-reads.ts";
 

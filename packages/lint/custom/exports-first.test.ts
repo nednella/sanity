@@ -1,5 +1,5 @@
 import { describe, it } from "node:test";
-import { RuleTester } from "oxlint/plugins-dev";
+import { RuleTester } from "vite-plus/lint/plugins-dev";
 
 import { exportsFirst } from "./exports-first.ts";
 
