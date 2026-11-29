@@ -246,7 +246,6 @@ export default defineConfig({
       "typescript/explicit-module-boundary-types": "off",
       "typescript/no-confusing-void-expression": ["error", { ignoreArrowShorthand: true }],
       "typescript/no-inferrable-types": "off",
-      "typescript/no-misused-promises": "off",
       "typescript/no-non-null-assertion": "off",
       "typescript/no-unsafe-type-assertion": "off",
       "typescript/only-throw-error": [
