@@ -13,4 +13,4 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup
-      - run: bun run format
+      - run: bunx vp fmt --check . '!apps/bot/**' '!apps/server/**' '!apps/web/**' '!packages/**'
