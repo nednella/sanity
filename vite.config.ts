@@ -416,7 +416,8 @@ export default defineConfig({
       }
     ],
     options: {
-      typeAware: true
+      typeAware: true,
+      typeCheck: true
     }
   },
   staged: {
