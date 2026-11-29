@@ -28,7 +28,7 @@ export function useTableSearch<TSearch extends PageSearch & SortSearch<string>>(
   }
 
   function onPaginationChange(updater: Updater<PaginationState>) {
-    replaceSearch(fromPaginationState(functionalUpdate(updater, pagination)) as Partial<TSearch>);
+    void replaceSearch(fromPaginationState(functionalUpdate(updater, pagination)) as Partial<TSearch>);
   }
 
   // Clearing a column's sort drops both params, rather than writing an empty
@@ -36,7 +36,7 @@ export function useTableSearch<TSearch extends PageSearch & SortSearch<string>>(
   function onSortingChange(updater: Updater<SortingState>) {
     const [next] = functionalUpdate(updater, sorting);
     const sort = next ? fromSortingState(next) : { offset: 0, order: undefined, sort: undefined };
-    replaceSearch(sort as Partial<TSearch>);
+    void replaceSearch(sort as Partial<TSearch>);
   }
 
   return { onPaginationChange, onSortingChange, pagination, replaceSearch, sorting };

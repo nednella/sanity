@@ -25,7 +25,7 @@ export function LoginDialog() {
   const loginUrl = `${config.apiUrl}/v1/auth/discord?${new URLSearchParams({ redirect })}`;
 
   function handleOpenChange(open: boolean) {
-    if (!open) close();
+    if (!open) void close();
   }
 
   return (
