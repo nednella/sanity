@@ -564,7 +564,7 @@ function SidebarMenuButton({
       },
       props
     ),
-    render: tooltip ? <TooltipTrigger render={render} /> : render,
+    render: tooltip === undefined ? render : <TooltipTrigger render={render} />,
     state: {
       slot: "sidebar-menu-button",
       sidebar: "menu-button",
@@ -573,7 +573,7 @@ function SidebarMenuButton({
     }
   });
 
-  if (!tooltip) {
+  if (tooltip === undefined) {
     return comp;
   }
 

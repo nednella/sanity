@@ -30,7 +30,7 @@ export function DataTableColumnHeader({
       aria-sort={toAriaSort(sorted)}
       className={cn(cellLayoutClasses(layout), layout?.pinned && "z-20", sticky && "sticky top-12 z-20 bg-background")}
       scope="col"
-      style={{ minWidth: layout?.minWidth && `${layout.minWidth}rem` }}
+      style={{ minWidth: layout?.minWidth === undefined ? undefined : `${layout.minWidth}rem` }}
     >
       {onSort ? (
         <SortButton
@@ -51,7 +51,7 @@ export function DataTableColumnHeader({
 // sortable and unsorted.
 function toAriaSort(sorted: Sorted | undefined) {
   if (sorted === undefined) return;
-  if (!sorted) return "none";
+  if (sorted === false) return "none";
   return sorted === "asc" ? "ascending" : "descending";
 }
 
@@ -84,7 +84,7 @@ function SortButton({ children, onClick, reverse = false, sorted }: Readonly<Sor
 }
 
 function SortIcon({ sorted }: Readonly<{ sorted: Sorted }>) {
-  if (!sorted) return <ChevronsUpDown className="size-3.5 shrink-0 text-muted-foreground/50" />;
+  if (sorted === false) return <ChevronsUpDown className="size-3.5 shrink-0 text-muted-foreground/50" />;
   if (sorted === "asc") return <ArrowUp className="size-3.5 shrink-0" />;
   return <ArrowDown className="size-3.5 shrink-0" />;
 }

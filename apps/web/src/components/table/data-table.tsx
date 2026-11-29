@@ -167,7 +167,7 @@ function DataTableToolbar<TData extends RowData>({
   toolbar
 }: Readonly<DataTableToolbarProps<TData>>) {
   const canToggleColumns = table.getAllLeafColumns().some((column) => column.getCanHide());
-  const hasControls = Boolean(search || filters || toolbar || canToggleColumns);
+  const hasControls = search !== undefined || Boolean(filters) || Boolean(toolbar) || canToggleColumns;
 
   if (!hasControls) return null;
 

@@ -67,7 +67,7 @@ export function Hero({
           {title}
         </HeroTitle>
 
-        {description && (
+        {Boolean(description) && (
           <HeroDescription
             hasActions={Boolean(children)}
             overlay={overlay}
@@ -78,7 +78,7 @@ export function Hero({
           </HeroDescription>
         )}
 
-        {children && <HeroActions variants={itemVariants}>{children}</HeroActions>}
+        {Boolean(children) && <HeroActions variants={itemVariants}>{children}</HeroActions>}
       </motion.div>
     </section>
   );

@@ -71,7 +71,7 @@ export async function readMembers() {
       birthday: toBirthday(user.birthday),
       nationality: toNationality(user.nationality),
       // 0 meant no tier claimed yet.
-      claimedDiaryTierId: user.diaryTierClaimed || null
+      claimedDiaryTierId: user.diaryTierClaimed === 0 ? null : user.diaryTierClaimed
     };
     const discordAccount = {
       discordId: BigInt(user.userId),

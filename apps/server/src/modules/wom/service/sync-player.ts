@@ -7,7 +7,6 @@ import { saveSnapshots } from "@/modules/wom/repository/save-snapshots";
 
 export async function syncPlayer(username: string) {
   const player = await updatePlayer(username);
-  if (!player) throw new Error("wise old man returned nothing");
 
   const didStoreUpdate = await db.transaction(async (tx) => {
     const stored = await savePlayer(tx, player, player.latestSnapshot);

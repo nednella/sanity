@@ -40,7 +40,7 @@ export function ProfileDetails({ profile }: Readonly<ProfileDetailsProps>) {
           }
         ]
       : [])
-  ].filter((detail) => detail.content);
+  ].filter((detail) => Boolean(detail.content));
 
   return (
     <Muted className="flex flex-wrap items-center gap-x-2 gap-y-1">

@@ -72,7 +72,7 @@ function Header({ children, name }: Readonly<HeaderProps>) {
         <H3>{name}</H3>
       </div>
 
-      {children && <ButtonGroup>{children}</ButtonGroup>}
+      {Boolean(children) && <ButtonGroup>{children}</ButtonGroup>}
     </header>
   );
 }
