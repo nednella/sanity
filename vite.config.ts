@@ -233,7 +233,9 @@ export default defineConfig({
         }
       ],
       "sort-keys": "off",
+      "typescript/consistent-return": "off",
       "typescript/consistent-type-definitions": "off",
+      "typescript/consistent-type-exports": "off",
       "typescript/explicit-function-return-type": "off",
       "typescript/explicit-member-accessibility": [
         "error",
@@ -242,9 +244,28 @@ export default defineConfig({
         }
       ],
       "typescript/explicit-module-boundary-types": "off",
+      "typescript/no-confusing-void-expression": "off",
+      "typescript/no-floating-promises": "off",
       "typescript/no-inferrable-types": "off",
+      "typescript/no-misused-promises": "off",
       "typescript/no-non-null-assertion": "off",
+      "typescript/no-unnecessary-type-arguments": "off",
+      "typescript/no-unnecessary-type-parameters": "off",
+      "typescript/no-unsafe-assignment": "off",
+      "typescript/no-unsafe-call": "off",
+      "typescript/no-unsafe-member-access": "off",
+      "typescript/no-unsafe-return": "off",
+      "typescript/no-unsafe-type-assertion": "off",
+      "typescript/only-throw-error": "off",
       "typescript/prefer-function-type": "off",
+      "typescript/prefer-nullish-coalescing": "off",
+      "typescript/prefer-readonly-parameter-types": "off",
+      "typescript/promise-function-async": "off",
+      "typescript/require-await": "off",
+      "typescript/restrict-template-expressions": "off",
+      "typescript/return-await": "off",
+      "typescript/strict-boolean-expressions": "off",
+      "typescript/strict-void-return": "off",
       "unicorn/max-nested-calls": [
         "error",
         {
@@ -378,7 +399,10 @@ export default defineConfig({
           "sanity/route-component-name": "error"
         }
       }
-    ]
+    ],
+    options: {
+      typeAware: true
+    }
   },
   staged: {
     "*.{ts,tsx}": ["vp lint --fix --no-error-on-unmatched-pattern", "vp fmt --no-error-on-unmatched-pattern"],
