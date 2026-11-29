@@ -12,7 +12,7 @@ export function useLoginDialog() {
   const login = useLocation({ select: (location) => location.state.login });
   const navigate = useNavigate();
 
-  function open() {
+  async function open() {
     return navigate({
       search: true,
       state: { login: {} },
@@ -20,7 +20,7 @@ export function useLoginDialog() {
     });
   }
 
-  function close() {
+  async function close() {
     return navigate({
       replace: true,
       search: true,

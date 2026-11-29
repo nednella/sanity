@@ -23,7 +23,7 @@ export function useTableSearch<TSearch extends PageSearch & SortSearch<string>>(
   // `useNavigate()` outside a route can't know which search schema applies, and
   // this hook is generic over the caller's. What goes in is typed by TSearch;
   // the cast only crosses that gap.
-  function replaceSearch(next: Partial<TSearch>) {
+  async function replaceSearch(next: Partial<TSearch>) {
     return navigate({ replace: true, search: ((previous: object) => ({ ...previous, ...next })) as never });
   }
 

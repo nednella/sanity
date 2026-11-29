@@ -25,6 +25,6 @@ const commandUser = new AsyncLocalStorage<string>();
  * Runs a command so that every API call it makes names the Discord user who
  * ran it, in the `X-Discord-User-Id` header.
  */
-export function runAsDiscordUserId(discordUserId: string, command: () => Promise<unknown>) {
+export async function runAsDiscordUserId(discordUserId: string, command: () => Promise<unknown>) {
   return commandUser.run(discordUserId, command);
 }

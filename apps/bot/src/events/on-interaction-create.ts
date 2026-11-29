@@ -17,7 +17,7 @@ export async function onInteractionCreate(interaction: Interaction) {
 
   try {
     await interaction.deferReply({ flags: command.selfOnly ? MessageFlags.Ephemeral : undefined });
-    await runAsDiscordUserId(interaction.user.id, () => command.execute(interaction));
+    await runAsDiscordUserId(interaction.user.id, async () => command.execute(interaction));
   } catch (error) {
     await handleCommandInteractionError(interaction, error);
   }

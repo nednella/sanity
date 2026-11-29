@@ -16,7 +16,7 @@ const SUBCOMMANDS = {
   set
 };
 
-export function handleRank(interaction: ChatInputCommandInteraction) {
+export async function handleRank(interaction: ChatInputCommandInteraction) {
   return runSubcommand(interaction, SUBCOMMANDS);
 }
 

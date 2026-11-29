@@ -13,7 +13,7 @@ const ProfileBaseRoute = getRouteApi("/(site)/members/$memberId");
 
 export const Route = createFileRoute("/(site)/members/$memberId/")({
   component: Page,
-  loader: ({ context, params }) =>
+  loader: async ({ context, params }) =>
     context.queryClient.query({ ...memberDiariesOptions(params.memberId), staleTime: "static" })
 });
 

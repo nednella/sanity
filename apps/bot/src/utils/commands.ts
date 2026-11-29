@@ -19,7 +19,7 @@ export function defineCommand({ admin = false, data, selfOnly = false, ...option
 }
 
 // A subcommand inside a group is keyed by both names, such as "set text".
-export function runSubcommand(interaction: ChatInputCommandInteraction, subcommands: Record<string, Execute>) {
+export async function runSubcommand(interaction: ChatInputCommandInteraction, subcommands: Record<string, Execute>) {
   const name = [interaction.options.getSubcommandGroup(), interaction.options.getSubcommand(true)]
     .filter(Boolean)
     .join(" ");

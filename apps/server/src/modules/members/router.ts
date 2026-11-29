@@ -217,7 +217,7 @@ export const membersModule = defineModule([
         200: rankProposals
       }
     },
-    handler: () => proposeRankChanges()
+    handler: async () => proposeRankChanges()
   }),
 
   defineRoute({
