@@ -262,7 +262,17 @@ export default defineConfig({
         }
       ],
       "typescript/prefer-function-type": "off",
-      "typescript/prefer-nullish-coalescing": "off",
+      "typescript/prefer-nullish-coalescing": [
+        "error",
+        {
+          ignoreBooleanCoercion: true,
+          ignorePrimitives: {
+            boolean: true,
+            number: true,
+            string: true
+          }
+        }
+      ],
       "typescript/prefer-readonly-parameter-types": "off",
       "typescript/promise-function-async": "off",
       "typescript/require-await": "off",
