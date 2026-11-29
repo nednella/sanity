@@ -94,7 +94,7 @@ async function findRequestingMember(request: FastifyRequest, key: AuthKey): Prom
       const discordId = parseXDiscordUserIdHeader(request);
       if (discordId === undefined) return;
 
-      return await findMemberAccessByDiscordId(discordId);
+      return findMemberAccessByDiscordId(discordId);
     }
     case "web": {
       // Web client uses session cookies to authenticate.
