@@ -35,9 +35,7 @@ export function useTableSearch<TSearch extends PageSearch & SortSearch<string>>(
   // one.
   function onSortingChange(updater: Updater<SortingState>) {
     const [next] = functionalUpdate(updater, sorting);
-    const sort = next
-      ? fromSortingState<NonNullable<TSearch["sort"]>>(next)
-      : { offset: 0, order: undefined, sort: undefined };
+    const sort = next ? fromSortingState(next) : { offset: 0, order: undefined, sort: undefined };
     replaceSearch(sort as Partial<TSearch>);
   }
 
