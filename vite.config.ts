@@ -379,5 +379,10 @@ export default defineConfig({
         }
       }
     ]
+  },
+  staged: {
+    "*.{ts,tsx}": ["vp lint --fix --no-error-on-unmatched-pattern", "vp fmt --no-error-on-unmatched-pattern"],
+    "!(*.ts|*.tsx)": "vp fmt --no-error-on-unmatched-pattern",
+    "packages/lint/**/*.{js,ts}": "node --test packages/lint/"
   }
 });

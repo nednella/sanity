@@ -27,15 +27,7 @@
     "lint:fix": "vp lint --fix",
     "format": "vp fmt --check",
     "format:fix": "vp fmt",
-    "prepare": "husky"
-  },
-  "lint-staged": {
-    "*.{ts,tsx}": [
-      "vp lint --fix --no-error-on-unmatched-pattern",
-      "vp fmt --no-error-on-unmatched-pattern"
-    ],
-    "!(*.ts|*.tsx)": "vp fmt --no-error-on-unmatched-pattern",
-    "packages/lint/**/*.{js,ts}": "node --test packages/lint/"
+    "prepare": "vp config"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.2",
@@ -45,8 +37,6 @@
     "@types/node": "^26.6.6",
     "eslint-plugin-better-tailwindcss": "^4.11.0",
     "eslint-plugin-perfectionist": "~5.13.0",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.5.1",
     "typescript": "~6.0.3",
     "vite": "catalog:",
     "vite-plus": "catalog:"
