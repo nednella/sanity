@@ -1,12 +1,11 @@
 shared: &shared
   - .github/actions/setup/**
   - .github/filters.yml
-  - .oxfmtrc.json
-  - .oxlintrc.json
   - bun.lock
   - bunfig.toml
   - package.json
   - tsconfig.base.json
+  - vite.config.ts
 
 bot:
   - *shared

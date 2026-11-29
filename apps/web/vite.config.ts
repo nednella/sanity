@@ -2,10 +2,10 @@ import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { defineConfig, lazyPlugins } from "vite-plus";
 
 export default defineConfig({
-  plugins: [
+  plugins: lazyPlugins(() => [
     tanstackRouter({
       target: "react",
       routeToken: "_layout",
@@ -14,7 +14,7 @@ export default defineConfig({
     react(),
     babel({ presets: [reactCompilerPreset()] }),
     tailwindcss()
-  ],
+  ]),
   resolve: {
     alias: {
       "@config": new URL("config.ts", import.meta.url).pathname,

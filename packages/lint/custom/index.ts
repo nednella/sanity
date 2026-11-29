@@ -1,4 +1,4 @@
-import { definePlugin } from "@oxlint/plugins";
+import { definePlugin } from "vite-plus/lint/plugins";
 
 import { exportsFirst } from "./exports-first.ts";
 import { objectFunctionTypes } from "./object-function-types.ts";

@@ -9,6 +9,8 @@
       "packages/*"
     ],
     "catalog": {
+      "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+      "vite-plus": "1.8.0",
       "zod": "^4.6.3"
     }
   },
@@ -21,18 +23,18 @@
     "build": "bun run --filter '*' build",
     "typecheck": "bun run --filter '*' typecheck",
     "test": "bun run --filter '*' test",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
-    "format": "oxfmt --check",
-    "format:fix": "oxfmt",
+    "lint": "vp lint",
+    "lint:fix": "vp lint --fix",
+    "format": "vp fmt --check",
+    "format:fix": "vp fmt",
     "prepare": "husky"
   },
   "lint-staged": {
     "*.{ts,tsx}": [
-      "oxlint --fix --no-error-on-unmatched-pattern",
-      "oxfmt --no-error-on-unmatched-pattern"
+      "vp lint --fix --no-error-on-unmatched-pattern",
+      "vp fmt --no-error-on-unmatched-pattern"
     ],
-    "!(*.ts|*.tsx)": "oxfmt --no-error-on-unmatched-pattern",
+    "!(*.ts|*.tsx)": "vp fmt --no-error-on-unmatched-pattern",
     "packages/lint/**/*.{js,ts}": "node --test packages/lint/"
   },
   "devDependencies": {
@@ -45,8 +47,11 @@
     "eslint-plugin-perfectionist": "~5.13.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.5.1",
-    "oxfmt": "^0.79.0",
-    "oxlint": "^1.94.0",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "overrides": {
+    "vite": "catalog:"
   }
 }
