@@ -33,7 +33,9 @@ export function Header() {
         <ThemeToggle />
         <AccountMenu>
           <Button
-            onClick={open}
+            onClick={() => {
+              void open();
+            }}
             size="sm"
             variant="ghost"
           >

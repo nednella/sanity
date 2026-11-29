@@ -34,7 +34,9 @@ function Page() {
         data={data}
         error={error}
         isLoading={isPending}
-        onRetry={() => refetch()}
+        onRetry={() => {
+          void refetch();
+        }}
         search={search}
       />
     </div>

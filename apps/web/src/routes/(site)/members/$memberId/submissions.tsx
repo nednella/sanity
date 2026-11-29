@@ -31,7 +31,9 @@ function Page() {
 
   const toolbar = (
     <SubmissionsToolbar
-      onChange={(next) => navigate({ replace: true, search: next })}
+      onChange={(next) => {
+        void navigate({ replace: true, search: next });
+      }}
       search={search}
     />
   );
@@ -69,7 +71,9 @@ function Drops({ memberId, search, toolbar }: Readonly<TableProps>) {
       error={error}
       isLoading={isPending}
       memberId={memberId}
-      onRetry={() => refetch()}
+      onRetry={() => {
+        void refetch();
+      }}
       search={search}
       toolbar={toolbar}
     />
@@ -88,7 +92,9 @@ function PersonalBests({ memberId, search, toolbar }: Readonly<TableProps>) {
       error={error}
       isLoading={isPending}
       memberId={memberId}
-      onRetry={() => refetch()}
+      onRetry={() => {
+        void refetch();
+      }}
       search={search}
       toolbar={toolbar}
     />

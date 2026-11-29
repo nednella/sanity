@@ -56,7 +56,9 @@ export function FloatingActions() {
         <AccountMenu triggerClassName={cn("rounded-none", buttonStyle)}>
           <Button
             className={cn("h-10 px-6", buttonStyle)}
-            onClick={open}
+            onClick={() => {
+              void open();
+            }}
             size="lg"
             variant="outline"
           >

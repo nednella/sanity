@@ -162,9 +162,13 @@ export function MemberTable({ data, error, isLoading, onRetry, search }: Readonl
       error={error}
       isLoading={isLoading}
       onRetry={onRetry}
-      onRowClick={(member) => navigate({ to: "/members/$memberId", params: { memberId: member.id } })}
+      onRowClick={(member) => {
+        void navigate({ to: "/members/$memberId", params: { memberId: member.id } });
+      }}
       search={{
-        onChange: (value) => table.replaceSearch({ offset: 0, search: value }),
+        onChange: (value) => {
+          void table.replaceSearch({ offset: 0, search: value });
+        },
         placeholder: "Search by name or RSN",
         value: search.search
       }}
@@ -180,7 +184,9 @@ export function MemberTable({ data, error, isLoading, onRetry, search }: Readonl
       }}
       toolbar={
         <MemberStatusFilter
-          onChange={(status) => table.replaceSearch({ offset: 0, status })}
+          onChange={(status) => {
+            void table.replaceSearch({ offset: 0, status });
+          }}
           status={search.status}
         />
       }

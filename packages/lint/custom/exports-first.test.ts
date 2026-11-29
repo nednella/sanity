@@ -3,8 +3,12 @@ import { RuleTester } from "vite-plus/lint/plugins-dev";
 
 import { exportsFirst } from "./exports-first.ts";
 
-RuleTester.describe = describe;
-RuleTester.it = it;
+RuleTester.describe = (text, fn) => {
+  void describe(text, fn);
+};
+RuleTester.it = (text, fn) => {
+  void it(text, fn);
+};
 
 const ruleTester = new RuleTester({ languageOptions: { parserOptions: { lang: "ts" } } });
 
