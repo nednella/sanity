@@ -1,6 +1,6 @@
 import cookie from "@fastify/cookie";
 import rateLimit from "@fastify/rate-limit";
-import Fastify from "fastify";
+import Fastify, { type FastifyInstance } from "fastify";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { validateKey } from "@/modules/auth/repository/validate-key";
@@ -110,7 +110,7 @@ function buildLimitedApp() {
   return app;
 }
 
-async function statusCodes(app: ReturnType<typeof Fastify>, url: string, count: number) {
+async function statusCodes(app: FastifyInstance, url: string, count: number) {
   const codes = [];
   for (let attempt = 0; attempt < count; attempt++) {
     const response = await app.inject({

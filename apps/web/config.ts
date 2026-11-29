@@ -9,7 +9,7 @@ export const config: Config = {
 };
 
 function required(name: keyof ImportMetaEnv): string {
-  const value = import.meta.env[name];
-  if (!value) throw new Error(`missing environment variable: ${name}`);
+  const value: unknown = import.meta.env[name];
+  if (typeof value !== "string" || value === "") throw new Error(`missing environment variable: ${name}`);
   return value;
 }
