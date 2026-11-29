@@ -20,25 +20,15 @@ jobs:
         with:
           filters: .github/filters.yml
 
-  typecheck:
-    name: Typecheck
+  check:
+    name: Check
     needs: changes
     if: needs.changes.outputs.server == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup
-      - run: bunx vp check --no-fmt --no-lint apps/server packages
-
-  lint:
-    name: Lint
-    needs: changes
-    if: needs.changes.outputs.server == 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: ./.github/actions/setup
-      - run: bunx vp lint apps/server packages
+      - run: bunx vp check --continue-on-error apps/server packages
 
   test:
     name: Test
