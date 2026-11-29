@@ -1,4 +1,5 @@
 import { isNull, sql } from "drizzle-orm";
+import { z } from "zod";
 
 import { client, db } from "@db/index";
 import { items } from "@db/schema";
@@ -8,7 +9,7 @@ import { importItems } from "@/modules/catalogue/service/import-items";
 const CACHE_URL = "https://static.runelite.net/cache/item/names.json";
 
 const response = await fetch(CACHE_URL);
-const names = (await response.json()) as Record<string, string>;
+const names = z.record(z.string(), z.string()).parse(await response.json());
 
 const idByName = new Map<string, number>();
 for (const [id, name] of Object.entries(names)) {

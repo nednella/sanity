@@ -38,7 +38,7 @@ export function toPositiveInteger(value: unknown) {
 }
 
 export function toSort<TSort extends string>(value: unknown, sorts: readonly TSort[]) {
-  return sorts.includes(value as TSort) ? (value as TSort) : undefined;
+  return sorts.find((sort) => sort === value);
 }
 
 export function toPaginationState({ limit, offset }: PageSearch): PaginationState {

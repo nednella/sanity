@@ -67,6 +67,7 @@ export function defineRoute<const Schema extends FastifySchema, Access extends R
     app.route({
       ...route,
       // `guardRoute`'s hooks give request.auth the shape RequestAuth promises
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
       handler: route.handler as unknown as ZodHandler<Schema>,
       config: { access: route.config.access },
       onRequest: [...limitRoute(app, route.config), ...guardRoute(route.config.access)]

@@ -8,6 +8,7 @@ import {
   type ChannelIntent,
   type ChannelType,
   channelCache,
+  isChannelIntent,
   resolveCategory,
   resolveTextChannel
 } from "@/lib/channels";
@@ -35,7 +36,9 @@ export async function handleChannels(interaction: ChatInputCommandInteraction) {
 }
 
 function intentOption(interaction: ChatInputCommandInteraction) {
-  return interaction.options.getString("purpose", true) as ChannelIntent;
+  const purpose = interaction.options.getString("purpose", true);
+  if (!isChannelIntent(purpose)) throw new Error(`unknown channel purpose: ${purpose}`);
+  return purpose;
 }
 
 async function clear(interaction: ChatInputCommandInteraction) {

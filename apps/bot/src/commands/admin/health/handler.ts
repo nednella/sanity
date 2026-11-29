@@ -44,6 +44,8 @@ async function fetchHealth() {
   try {
     return await api.get("/v1/health");
   } catch (error) {
+    // The 503 body is the same health report as a 200.
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     if (isApiError(error, 503)) return error.body as Health;
     if (error instanceof NetworkError) return null;
     throw error;

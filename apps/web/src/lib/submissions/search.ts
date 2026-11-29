@@ -63,7 +63,7 @@ export function toDropsQueryParams({ limit, offset, order, sort }: SubmissionsSe
     limit,
     offset,
     order,
-    sort: sort as SubmissionSort | undefined
+    sort: toSort(sort, SUBMISSION_SORTS)
   };
 }
 
@@ -74,6 +74,6 @@ export function toPersonalBestsQueryParams({ contentId, limit, offset, order, sc
     offset,
     order,
     scale,
-    sort: sort as PersonalBestSort | undefined
+    sort: toSort(sort, PERSONAL_BEST_SORTS)
   };
 }

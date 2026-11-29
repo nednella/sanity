@@ -17,10 +17,13 @@ class ApiError extends Error {
   readonly status: number;
 
   private constructor(response: Response, body: unknown) {
-    super((body as ErrorBody)?.message ?? response.statusText);
+    // The server sends every error in this shape.
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    const { code, message } = (body ?? {}) as ErrorBody;
+    super(message ?? response.statusText);
     this.name = "ApiError";
     this.body = body;
-    this.code = (body as ErrorBody)?.code;
+    this.code = code;
     this.status = response.status;
   }
 }

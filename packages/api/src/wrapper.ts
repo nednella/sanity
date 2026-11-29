@@ -52,7 +52,10 @@ function unwrapped<M extends HttpMethod>(client: ApiClient, method: M) {
     url: P,
     ...init: Init<I>
   ) => {
+    // The raw client cannot match these generics to its own overloads.
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     const { data } = await client.request(method, url, ...(init as unknown as never[]));
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     return data as MethodResponse<ApiClient, M, P, I>;
   };
 }
