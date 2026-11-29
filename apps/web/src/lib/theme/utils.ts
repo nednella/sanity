@@ -43,7 +43,7 @@ function onSystemThemeChange(callback: () => void) {
   const mq = PREFERS_DARK_MODE_MQ;
 
   function handleChange() {
-    return callback();
+    callback();
   }
 
   mq.addEventListener("change", handleChange);
