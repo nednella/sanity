@@ -248,7 +248,6 @@ export default defineConfig({
       "typescript/no-inferrable-types": "off",
       "typescript/no-misused-promises": "off",
       "typescript/no-non-null-assertion": "off",
-      "typescript/no-unsafe-call": "off",
       "typescript/no-unsafe-member-access": "off",
       "typescript/no-unsafe-return": "off",
       "typescript/no-unsafe-type-assertion": "off",
