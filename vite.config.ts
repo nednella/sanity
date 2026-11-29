@@ -235,7 +235,6 @@ export default defineConfig({
       "sort-keys": "off",
       "typescript/consistent-return": "off",
       "typescript/consistent-type-definitions": "off",
-      "typescript/consistent-type-exports": "off",
       "typescript/explicit-function-return-type": "off",
       "typescript/explicit-member-accessibility": [
         "error",
