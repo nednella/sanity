@@ -43,7 +43,7 @@ export function discordAuthorizeUrl(state: string) {
     state
   });
 
-  return `${DISCORD_AUTHORIZE_URL}?${params}`;
+  return `${DISCORD_AUTHORIZE_URL}?${params.toString()}`;
 }
 
 /**
