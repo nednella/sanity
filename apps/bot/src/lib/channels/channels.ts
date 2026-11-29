@@ -29,3 +29,7 @@ export function channelOptions(type?: ChannelType) {
     .filter(([, channel]) => !type || channel.type === type)
     .map(([value, { label }]) => ({ name: label, value }));
 }
+
+export function isChannelIntent(value: string): value is ChannelIntent {
+  return Object.hasOwn(CHANNELS, value);
+}

@@ -45,6 +45,8 @@ export async function readSubmissions(memberIds: MemberIds, itemIds: Map<string,
       imageUrl: blankToNull(row.imageUrl),
       discordMessageUrl: blankToNull(row.messageUrl),
       event: events[row.bingo ?? 0] ?? null,
+      // The old status names, in snake case, are the new ones.
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
       status: statuses.get(row.status) as "approved",
       submittedAt: toUtcInstant(row.submittedDate)!,
       reviewedBy: row.reviewedBy ? (memberIds.get(row.reviewedBy) ?? null) : null,

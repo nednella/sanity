@@ -17,6 +17,8 @@ export const source = await mysql.createConnection({
 export async function read<T>(table: string, orderBy?: string) {
   const order = orderBy ? ` order by \`${orderBy}\`` : "";
   const [rows] = await source.query<mysql.RowDataPacket[]>(`select * from \`${table}\`${order}`);
+  // The caller names the row shape of the table it reads.
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   return rows as T[];
 }
 

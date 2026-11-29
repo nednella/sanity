@@ -247,7 +247,6 @@ export default defineConfig({
       "typescript/no-confusing-void-expression": ["error", { ignoreArrowShorthand: true }],
       "typescript/no-inferrable-types": "off",
       "typescript/no-non-null-assertion": "off",
-      "typescript/no-unsafe-type-assertion": "off",
       "typescript/only-throw-error": [
         "error",
         {
@@ -315,6 +314,13 @@ export default defineConfig({
         rules: {
           "max-lines-per-function": "off",
           "max-statements": "off"
+        }
+      },
+      // Test doubles stand in for real objects
+      {
+        files: ["**/*.test.ts"],
+        rules: {
+          "typescript/no-unsafe-type-assertion": "off"
         }
       },
       // Scripts report to the terminal

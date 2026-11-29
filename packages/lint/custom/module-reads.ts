@@ -75,6 +75,8 @@ function addReadsOf(variable: Variable, moduleScope: Scope | undefined, reads: M
 function topLevelStatement(node: ESTree.Node): TopLevelStatement {
   let current = node;
   while (current.parent && current.parent.type !== "Program") current = current.parent;
+  // The loop stops at a child of the Program, which is a top-level statement.
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   return current as TopLevelStatement;
 }
 

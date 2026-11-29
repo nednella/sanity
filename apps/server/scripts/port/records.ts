@@ -130,6 +130,8 @@ export async function readPersonalBests(memberIds: MemberIds) {
         scale: row.scale,
         time,
         imageUrl: blankToNull(row.imageUrl),
+        // The old status names, in snake case, are the new ones.
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
         status: statuses.get(row.status) as "approved",
         submittedAt: toUtcInstant(row.submittedDate),
         reviewedBy: row.reviewedBy ? (memberIds.get(row.reviewedBy) ?? null) : null,

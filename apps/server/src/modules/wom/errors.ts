@@ -18,12 +18,13 @@ export const womErrors = {
     new ApplicationError("WOM_PLAYER_NOT_TRACKED", 404, `RSN ${username} is not tracked by Sanity.`)
 };
 
-function isRefusal(status: number | undefined): status is keyof typeof REFUSALS {
-  return status !== undefined && Object.hasOwn(REFUSALS, status);
+function isRefusal(status: unknown): status is keyof typeof REFUSALS {
+  return typeof status === "number" && Object.hasOwn(REFUSALS, status);
 }
 
 function fromRefusal(error: unknown) {
-  const { statusCode } = error as { statusCode?: number };
+  const statusCode =
+    typeof error === "object" && error !== null && "statusCode" in error ? error.statusCode : undefined;
   if (!isRefusal(statusCode)) return error;
 
   const { code, message } = REFUSALS[statusCode];

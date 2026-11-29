@@ -17,6 +17,8 @@ function Toaster({ ...props }: ToasterProps) {
         loading: <Loader2Icon className="size-4 animate-spin" />
       }}
       style={
+        // CSSProperties has no CSS variables.
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
         {
           "--normal-bg": "var(--popover)",
           "--normal-text": "var(--popover-foreground)",
